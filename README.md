@@ -17,6 +17,33 @@ Google Sheets'dagi Gross Board jadvalini o'qiydigan bot. Vercel'da bepul, 24/7 i
 
 Ism yozilmasa `DEFAULT_DISPATCHER`, oy yozilmasa joriy oy olinadi.
 
+### 🚚 My Drivers, 💵 Oylik hisoblash, ⚙️ Sozlamalar
+
+- **My Drivers** → "➕ Driver qo'shish" → jadvaldagi driverlar `unit · ism` tugmalari bilan chiqadi. Bosilsa qo'shiladi ✅, yana bosilsa o'chiriladi. Yuklar driverga **Truck #** (unit) bo'yicha, unit bo'lmasa ism bo'yicha bog'lanadi.
+- Driverni tanlasangiz: shu hafta yuklari (har bir yuk: gross, mil, RPM), hafta jami (total mile, RPM, gross), plan foizi va keyingi darajaga nima yetmayotgani. ◀️/▶️ bilan haftalar, "📆 Oy bo'yicha" bilan oylik ko'rinish.
+- **Oylik hisoblash**: har bir driver uchun haftalik va oylik foiz va dollar, hamda barcha driverlaringiz bo'yicha jami ulushingiz.
+- **Sozlamalar** (har bir foydalanuvchiga alohida):
+  - Gross: **delivered date** bo'yicha (standart) yoki **olingan kun** (Date ustuni) bo'yicha.
+  - Hafta: **Mon–Sun** (standart) yoki **Sun–Sat**.
+- Delivered date uchun jadvalga **`Delivery Date`** ustuni qo'shilishi kerak. U bo'sh bo'lsa: status "Delivered" bo'lsa pickup sanasi olinadi (⚠️ bilan belgilanadi), aks holda yuk "yo'lda" hisoblanadi va haftaga kirmaydi.
+- Oylik = oxirgi kuni shu oyga tushadigan haftalar yig'indisi (foiz har hafta alohida hisoblanadi). Ikki oyga bo'lingan hafta boshidan oxirigacha to'liq hisoblanadi va ostida qaysi oyga o'tgani (necha kuni qaysi oyda) yozib qo'yiladi.
+
+**Haftalik plan** (`lib/plan.js`, `TIERS`): gross VA RPM ikkalasi bajarilishi kerak, bittasi yetmasa pastroq darajaga tushadi. RPM = gross / Total Distance.
+
+| Gross | RPM | Foiz |
+|---|---|---|
+| $14,000+ | $3.00+ | 3% |
+| $13,000+ | $3.00+ | 2.5% |
+| $12,000+ | $3.00+ | 2% |
+| $10,000+ | $2.80+ | 1.7% |
+| $9,500+ | $2.75+ | 1.5% |
+| $8,500+ | $2.70+ | 1.3% |
+| $7,500+ | $2.60+ | 1% |
+| $7,500 dan past | $2.60+ | 0.8% |
+| — | $2.60 dan past | 0.8% (`BELOW_ALL_PCT`) |
+
+**Doimiy saqlash (majburiy):** Vercel → loyiha → **Storage** → **Upstash for Redis** (bepul) → Create → loyihaga ulang. `KV_REST_API_URL` va `KV_REST_API_TOKEN` avtomatik qo'shiladi, keyin **Redeploy**. Busiz driverlar ro'yxati va sozlamalar saqlanib qolmaydi.
+
 ### Hisoblash qoidalari
 
 - Oy **Month** ustunidan olinadi. U bo'sh bo'lsa, **Date** ustunidagi oy olinadi va bot buni ⚠️ bilan belgilaydi.
